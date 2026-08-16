@@ -18,7 +18,7 @@
     "./anno-core": "./lib/anno-core.js",
     "./package.json": "./package.json"
   },
-  "files": ["lib/", "assets/", "cordis.patch.yml", "README.md", "LICENSE"],
+  "files": ["lib/", "assets/", "cordis.patch.yml", "README*.md", "LICENSE"],
   "scripts": {
     "test": "node --test test/*.test.mjs"
   },

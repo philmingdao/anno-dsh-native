@@ -1,10 +1,18 @@
 ![Anno for DeepSeek Harness](./assets/cover.jpg)
 
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a> · <a href="README.th.md">ไทย</a>
+</p>
+
 # Anno for DeepSeek Harness (native)
 
-`@philmingdao/anno-dsh-native` is a **native** DeepSeek Harness plugin for [Anno](https://github.com/philmingdao/anno) — a local-first HTML review, editing, and annotation workspace for coding agents.
+`@philmingdao/anno-dsh-native` is the independently maintained **native DeepSeek Harness integration** for [Anno](https://github.com/philmingdao/anno) — a local-first HTML review, editing, and annotation workspace for coding agents. The main Anno repository covers the shared MCP and cross-agent distribution; this repository owns the DeepSeek-specific implementation, compatibility, release, and support lifecycle.
 
 Unlike [`@philmingdao/anno-dsh`](https://github.com/philmingdao/anno/tree/main/adapters/dsh), which bridges the MCP server through the official DSH MCP client, this package runs Anno **in-process**: the local review HTTP server, the on-disk session store, and the six `html_review_*` model tools all live inside the Harness process. There is no MCP layer, no child `npx` process, and no separate server to launch.
+
+## Built with DeepSeek Harness
+
+This plug-in was developed and validated through DeepSeek Harness itself. It uses DSH's native Cordis profile composition, tool registry, system-prompt extension, fiber-owned lifecycle, and `agent.followup` delivery instead of treating Harness as a generic MCP client. The repository is also tagged [`dsh-plugin`](https://github.com/topics/dsh-plugin) so DSH discovery tools can find it directly.
 
 ## What it provides
 
@@ -28,11 +36,15 @@ Unlike [`@philmingdao/anno-dsh`](https://github.com/philmingdao/anno/tree/main/a
 
 ## Install
 
-The package is a DSH profile bundle: `dsh plugin add` installs it and applies its `cordis.patch.yml`, which inserts the `anno-native` row into the profile (host) composition.
+The package is a DSH profile bundle: `dsh plugin add` installs it and applies its `cordis.patch.yml`, which inserts the `anno-native` row into the profile (host) composition. Until the scoped npm package is published, install the current repository directly from GitHub:
 
 ```sh
-dsh plugin --profile web add @philmingdao/anno-dsh-native
-# or from a source checkout:
+dsh plugin --profile web add github:philmingdao/anno-dsh-native
+```
+
+From a source checkout:
+
+```sh
 dsh plugin --profile web add .
 ```
 
@@ -92,6 +104,11 @@ dsh plugin --profile web remove @philmingdao/anno-dsh-native
 ```
 
 Existing review sessions under the data directory are left in place.
+
+## Related projects
+
+- [Anno](https://github.com/philmingdao/anno) — the main project, shared MCP server, host-neutral Skill, and integrations for Codex, Claude Code, Cursor, Windsurf, Copilot, and other coding agents.
+- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — the native agent runtime and plug-in system used to build and run this integration.
 
 ## License
 
